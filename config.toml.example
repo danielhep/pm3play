@@ -1,0 +1,24 @@
+# PM3Play Configuration File
+# This file configures the departures display to connect to an OpenTripPlanner instance.
+
+# OpenTripPlanner GraphQL API URL
+# This should point to your OTP instance's GraphQL endpoint
+api_url = "https://your-otp-server.com/otp/routers/default/index/graphql"
+
+# Stop ID in format "FeedId:StopId"
+# You can find this by querying your OTP instance for stops
+# Example: "1:12345" or "kcm:12345"
+stop_id = "1:12345"
+
+# How often to refresh departures (in seconds)
+# Default: 30
+refresh_interval = 30
+
+# Number of departures to display
+# Default: 6 (fits well on the 800x480 display)
+num_departures = 6
+
+# Timezone offset from UTC (hours)
+# Examples: -8 for Pacific Time, -5 for Eastern Time, 0 for UTC, 1 for CET
+# Default: -8 (Pacific Time)
+timezone_offset = -8

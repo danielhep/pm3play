@@ -5,17 +5,17 @@ import { LineBadge } from "line_badge.slint";
 
 export component DepartureRow inherits Rectangle {
     in property <DepartureData> departure;
-    
+
     height: 64px;
     background: transparent;
-    
+
     // Use absolute positioning for precise vertical centering
     Rectangle {
         x: 24px;
         y: (parent.height - 36px) / 2;
         width: 36px;
         height: 36px;
-        
+
         LineBadge {
             width: 100%;
             height: 100%;
@@ -23,7 +23,7 @@ export component DepartureRow inherits Rectangle {
             badge-color: departure.line-color;
         }
     }
-    
+
     // Destination text - left aligned
     Text {
         x: 72px;  // 24px padding + 36px badge + 12px spacing
@@ -31,23 +31,23 @@ export component DepartureRow inherits Rectangle {
         width: parent.width - 72px - 120px - 24px;  // Leave room for time on right
         height: 100%;
         text: departure.destination;
-        color: #7FFF00;
+        color: #fff;
         font-size: 36px;
         font-weight: 500;
         vertical-alignment: center;
         horizontal-alignment: left;
     }
-    
+
     // Arrival time - right aligned
     Text {
         x: parent.width - 120px - 24px;
         y: 0;
         width: 120px;
         height: 100%;
-        text: departure.minutes < 0 ? "Now" : "\{departure.minutes}m";
-        color: #7FFF00;
+        text: departure.minutes < 1 ? "Now" : "\{departure.minutes}m";
+        color: #fff;
         font-size: 36px;
-        font-weight: 500;
+        font-weight: 800;
         vertical-alignment: center;
         horizontal-alignment: right;
     }

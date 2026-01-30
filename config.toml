@@ -1,0 +1,8 @@
+# PM3Play Configuration
+# Modify these values for your OTP server and stop
+
+api_url = "https://commtrans-otp2.ibi-transit.com/otp/gtfs/v1"
+stop_id = "kcm:11040"
+refresh_interval = 30
+num_departures = 6
+timezone_offset = 0
