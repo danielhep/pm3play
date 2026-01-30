@@ -10,7 +10,7 @@
     {
       self,
       nixpkgs,
-      flake-utils
+      flake-utils,
     }:
     flake-utils.lib.eachDefaultSystem (
       system:
@@ -39,6 +39,15 @@
             # For bindgen (needed by slint-backend-linuxfb)
             llvmPackages.libclang
             llvmPackages.clang
+
+            # Wayland/X11 support for desktop testing
+            wayland
+            libxkbcommon
+            xorg.libX11
+            xorg.libXcursor
+            xorg.libXrandr
+            xorg.libXi
+            libGL
           ];
 
           shellHook = ''
@@ -47,11 +56,19 @@
               pkgs.lib.makeLibraryPath [
                 pkgs.fontconfig
                 pkgs.freetype
+                pkgs.wayland
+                pkgs.libxkbcommon
+                pkgs.xorg.libX11
+                pkgs.xorg.libXcursor
+                pkgs.xorg.libXrandr
+                pkgs.xorg.libXi
+                pkgs.libGL
               ]
             }
             echo "PM3 Development Environment"
             echo "============================"
             echo "Build for PM3: ./build.sh"
+            echo "Run locally:   cargo run --no-default-features --features desktop"
           '';
         };
       }

@@ -3,9 +3,14 @@ name = "pm3play"
 version = "0.1.0"
 edition = "2021"
 
+[features]
+default = ["embedded"]
+embedded = ["dep:slint-backend-linuxfb"]
+desktop = ["slint/backend-winit"]
+
 [dependencies]
 slint = { version = "1.9", features = ["renderer-software"] }
-slint-backend-linuxfb = "0.1" # Check for compatibility or use what works with slint 1.9
+slint-backend-linuxfb = { version = "0.1", optional = true }
 
 [build-dependencies]
 slint-build = "1.9"
