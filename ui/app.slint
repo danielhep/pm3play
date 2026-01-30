@@ -1,31 +1,40 @@
-import { Button, VerticalBox } from "std-widgets.slint";
+// Transit Display UI for PM3Play
+// Main application window that composes all UI components
 
+import { DepartureData } from "types.slint";
+import { HeaderBar } from "components/header_bar.slint";
+import { DepartureList } from "components/departure_list.slint";
+
+// Re-export DepartureData for external use
+export { DepartureData }
+
+// Main transit display component
 export component App inherits Window {
+    in property <string> current-time: "00:00:00";
+    in property <string> stop-name: "Loading...";
+    in property <[DepartureData]> departures: [];
+    
     width: 800px;
     height: 480px;
-    background: #ff0000;
-
-    VerticalBox {
-        alignment: center;
-        spacing: 10px;
-        Text {
-            text: "i'm an orca reader";
-            font-size: 32px;
-            color: #ffffff;
-            horizontal-alignment: center;
+    background: #000000;
+    
+    VerticalLayout {
+        padding: 12px;
+        spacing: 4px;
+        
+        HeaderBar {
+            current-time: current-time;
+            stop-name: stop-name;
         }
-
+        
+        DepartureList {
+            departures: departures;
+        }
+        
+        // Spacer to push content to top
         Rectangle {
-            height: 2px;
-            background: #ffffff;
-            width: 80%;
-        }
-
-        Text {
-            text: "we are going to do such cool things with you";
-            font-size: 24px;
-            color: #cccccc;
-            horizontal-alignment: center;
+            vertical-stretch: 1;
+            background: transparent;
         }
     }
 }

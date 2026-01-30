@@ -1,0 +1,38 @@
+// Header bar with time and stop name
+
+export component HeaderBar inherits VerticalLayout {
+    in property <string> current-time: "00:00:00";
+    in property <string> stop-name: "Loading...";
+    
+    spacing: 4px;
+    
+    // Header with time and stop name (smaller, de-emphasized)
+    HorizontalLayout {
+        height: 28px;
+        spacing: 16px;
+        padding-left: 24px;
+        padding-right: 24px;
+        
+        Text {
+            text: current-time;
+            color: #888888;
+            font-size: 18px;
+            vertical-alignment: center;
+        }
+        
+        Text {
+            text: stop-name;
+            color: #aaaaaa;
+            font-size: 18px;
+            font-weight: 600;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+    }
+    
+    // Separator line
+    Rectangle {
+        height: 1px;
+        background: #333333;
+    }
+}

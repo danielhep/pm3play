@@ -1,0 +1,14 @@
+// Departure list container with departure rows
+
+import { DepartureData } from "../types.slint";
+import { DepartureRow } from "departure_row.slint";
+
+export component DepartureList inherits VerticalLayout {
+    in property <[DepartureData]> departures: [];
+    
+    spacing: 2px;
+    
+    for departure in departures: DepartureRow {
+        departure: departure;
+    }
+}
